@@ -29,7 +29,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     splitHeadings();
     initReveal();
+    initCursor();
+    initMagnetic();
     initTiltAndSpotlight();
+    initParticles();
     initScrollEffects();
     initRiskMatrix();
     initPalette();
@@ -300,7 +303,7 @@ function toggleTheme(event) {
         const isDark = html.classList.contains('dark');
         try { localStorage.setItem('declan-portfolio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
         const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', isDark ? '#0b1220' : '#f5f7fb');
+        if (meta) meta.setAttribute('content', isDark ? '#05070d' : '#f3f5fb');
     };
 
     if (!document.startViewTransition || prefersReduced) { apply(); return; }
@@ -382,7 +385,7 @@ function initMagnetic() {
 function initTiltAndSpotlight() {
     const cards = document.querySelectorAll('.card, .profile-card');
     cards.forEach(el => {
-        const tiltMax = 0;   // tilt disabled for a calmer, professional feel
+        const tiltMax = el.hasAttribute('data-tilt') ? (parseFloat(el.dataset.tilt) || 6) : 0;
         el.addEventListener('pointermove', e => {
             const r = el.getBoundingClientRect();
             const px = e.clientX - r.left;
